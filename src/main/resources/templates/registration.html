@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Registration Page</title>
+</head>
+
+<body>
+
+<h2>User Registration</h2>
+
+<form th:object="${user}"
+      action="/saveUser"
+      method="post">
+
+    <div>
+        <label>Username:</label>
+        <input type="text"
+               th:field="*{username}">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Password:</label>
+        <input type="password"
+               th:field="*{password}">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Select Role:</label>
+
+        <select th:field="*{role}">
+
+            <option value="ADMIN">
+                ADMIN
+            </option>
+
+            <option value="CUSTOMER">
+                CUSTOMER
+            </option>
+
+        </select>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        REGISTER
+    </button>
+
+</form>
+
+</body>
+</html>

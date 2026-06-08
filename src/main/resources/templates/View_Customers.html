@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Banking Customer System</title>
+</head>
+
+<body>
+
+<h2>
+Welcome to Banking Directory - Customer Records are listed below:
+</h2>
+
+<a href="/addCustomer">Add your Customer here!</a>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>ADDRESS</th>
+        <th>AGE</th>
+        <th>BANK</th>
+        <th>UPDATE</th>
+        <th>DELETE</th>
+    </tr>
+
+    <tr th:each="customer : ${listCustomer}">
+
+        <td th:text="${customer.id}"></td>
+
+        <td th:text="${customer.name}"></td>
+
+        <td th:text="${customer.address}"></td>
+
+        <td th:text="${customer.age}"></td>
+
+        <td th:text="${customer.bank != null ? customer.bank.name : 'NO BANK ACCOUNT CREATED!'}"></td>
+
+        <td>
+            <a th:href="@{/updateCustomer/{id}(id=${customer.id})}">
+                Update
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/deleteCustomer/{id}(id=${customer.id})}">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

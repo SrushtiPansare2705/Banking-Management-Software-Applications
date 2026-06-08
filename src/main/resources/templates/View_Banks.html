@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Banking Customer System</title>
+</head>
+
+<body>
+
+<h2>Welcome to Banks Directory......</h2>
+
+<h3>Your Bank info is listed below:</h3>
+
+<a href="/addBank">ADD BANK HERE!</a>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>IFSC</th>
+        <th>BRANCH</th>
+        <th>UPDATE</th>
+        <th>DELETE</th>
+    </tr>
+
+    <tr th:each="bank : ${listBanks}">
+
+        <td th:text="${bank.id}"></td>
+        <td th:text="${bank.name}"></td>
+        <td th:text="${bank.ifsc}"></td>
+        <td th:text="${bank.branch}"></td>
+
+        <td>
+            <a th:href="@{/updateBank/{id}(id=${bank.id})}">
+                Update
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/deleteBank/{id}(id=${bank.id})}">
+                Delete
+            </a>
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
